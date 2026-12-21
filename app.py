@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  OB56 ABIR GLORY BOT — Master Web System & Core Server (High-Glory Fixed)
-#  Developer & Owner: Abir (Dev Abir)
+#  OB56 APON GLORY BOT — Master Web System & Core Server (High-Glory Fixed)
+#  Developer & Owner: Apon (Dev Apon)
 #  Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
 # ==============================================================================
 
@@ -143,19 +143,19 @@ def print_colored(text: str, color: str = Colors.WHITE):
 
 
 def print_success(text: str):
-    print_colored(f"[ABIR OK] {text}", Colors.GREEN)
+    print_colored(f"[APON OK] {text}", Colors.GREEN)
 
 
 def print_error(text: str):
-    print_colored(f"[ABIR ERR] {text}", Colors.RED)
+    print_colored(f"[APON ERR] {text}", Colors.RED)
 
 
 def print_warning(text: str):
-    print_colored(f"[ABIR WARN] {text}", Colors.YELLOW)
+    print_colored(f"[APON WARN] {text}", Colors.YELLOW)
 
 
 def print_info(text: str):
-    print_colored(f"[ABIR INFO] {text}", Colors.CYAN)
+    print_colored(f"[APON INFO] {text}", Colors.CYAN)
 
 
 # ==================== BOT STATE ====================
@@ -195,7 +195,7 @@ class BotState:
                 self.logs = self.logs[-600:]
             lvl = (level or "info").lower()
             color = Colors.CYAN if lvl == "info" else (Colors.GREEN if lvl in ("success", "ok") else (Colors.RED if lvl == "error" else Colors.YELLOW))
-            print_colored(f"[{t}] [ABIR-{lvl.upper()}] {msg}", color)
+            print_colored(f"[{t}] [APON-{lvl.upper()}] {msg}", color)
         except Exception:
             pass
 
@@ -2198,7 +2198,7 @@ async def api_admin_create_coupon(request):
         codes = []
         now_t = time.time()
         for _ in range(count):
-            code = "ABIR-" + secrets.token_hex(4).upper()
+            code = "APON-" + secrets.token_hex(4).upper()
             coupons[code] = {"credits": credits, "created": now_t, "used_by": None}
             codes.append(code)
         save_coupons(coupons)
